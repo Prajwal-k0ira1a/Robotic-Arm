@@ -1,82 +1,95 @@
-const express = require('express');
+'use strict';
+/**
+ * Robotic Arm web server.
+ * Browser <-> Socket.io <-> ArmLink (serial, v3 protocol) <-> Arduino
+ *
+ * Socket.io API (browser -> server)
+ *   'request'        (cmd, cb)       one command      -> cb({ ok, data?, error?, superseded? })
+ *   'batch'          (cmds[], cb)    commands in order -> cb({ ok, error? })
+ *   'connect-port'   (path)
+ *   'disconnect-port'
+ *   'refresh-ports'
+ *
+ * Server -> browser
+ *   'status'  { text, level }       level: off | busy | ok | error
+ *   'state'   { connected, ready, firmware, angles[6], enabled[6], speed, mode, seqLen, autoMode }
+ *   'event'   'PLAY STEP 1 3' ...   firmware events
+ *   'log'     { kind, text, t }     kind: out | in | event | error
+ *   'ports-list' [ ... ]
+ */
+const path = require('path');
 const http = require('http');
+const express = require('express');
 const { Server } = require('socket.io');
-const { SerialPort } = require('serialport');
-const { ReadlineParser } = require('@serialport/parser-readline');
+const { ArmLink } = require('./arm-link');
+
+const PORT = Number(process.env.PORT) || 3000;
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+const arm = new ArmLink();
 
-// Serve static files from 'public' directory
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-let port;
+/* ---------- forward arm changes to every browser ---------- */
+let stateTimer = null;
+arm.on('state', () => {
+    // max 20 updates per second
+    if (stateTimer) return;
+    stateTimer = setTimeout(() => {
+        stateTimer = null;
+        io.emit('state', arm.state);
+    }, 50);
+});
+arm.on('status', (s) => {
+    console.log(`[status] ${s.text}`);
+    io.emit('status', s);
+});
+arm.on('event', (e) => io.emit('event', e));
+arm.on('log', (kind, text) => {
+    if (kind === 'error') console.log(`[arm] ${text}`);
+    io.emit('log', { kind, text, t: Date.now() });
+});
 
-// Handle Socket.io connections
+function sendPorts(target) {
+    ArmLink.listPorts()
+        .then((ports) => target.emit('ports-list', ports.map((p) => ({ path: p.path, manufacturer: p.manufacturer || '' }))))
+        .catch((e) => console.error('List ports error:', e.message));
+}
+
+/* ---------- browser connections ---------- */
 io.on('connection', (socket) => {
-    console.log('A user connected');
+    socket.emit('status', arm.status);
+    socket.emit('state', arm.state);
+    sendPorts(socket);
 
-    // Send list of available ports to the client
-    SerialPort.list().then((ports) => {
-        socket.emit('ports-list', ports);
+    const reply = (cb, value) => {
+        if (typeof cb === 'function') cb(value);
+    };
+
+    socket.on('refresh-ports', () => sendPorts(socket));
+
+    socket.on('connect-port', (p) => {
+        if (typeof p === 'string' && p.length > 0 && p.length < 200) arm.open(p);
     });
 
-    // Handle 'connect-port' event
-    socket.on('connect-port', (path) => {
-        if (port && port.isOpen) {
-            port.close();
-        }
+    socket.on('disconnect-port', () => arm.close());
 
-        port = new SerialPort({ path: path, baudRate: 38400 }, (err) => {
-            if (err) {
-                console.error('Error opening port:', err.message);
-                let msg = `Error: ${err.message}`;
-                if (err.message.includes('Access denied')) {
-                    msg += '. Check if Arduino IDE Serial Monitor is open.';
-                }
-                socket.emit('status', msg);
-            } else {
-                console.log(`Connected to ${path}`);
-                socket.emit('status', `Connected to ${path}`);
-            }
-        });
+    socket.on('request', async (cmd, cb) => reply(cb, await arm.request(cmd)));
 
-        const parser = port.pipe(new ReadlineParser({ delimiter: '\r\n' }));
-        parser.on('data', (data) => {
-            console.log('Arduino:', data);
-        });
-    });
-
-    // Handle 'command' event (e.g., "BASE LEFT")
-    socket.on('command', (cmd) => {
-        if (port && port.isOpen) {
-            console.log(`Sending: ${cmd}`);
-            port.write(cmd + '\n', (err) => { // Add newline if Arduino expects it, though code uses String.equalsIgnoreCase which might handle it. 
-                // The Arduino code reads 'bt' but doesn't show *how* it reads it. 
-                // Usually Serial.readString() or similar. 
-                // Wait, the Arduino code provided uses `Bluetooth.available() > 0` but doesn't show the reading logic!
-                // Ah, looking at the user request: "String bt, btS;" and "if (Bluetooth.available() > 0) { ... }"
-                // The snippet provided is INCOMPLETE in the reading part. 
-                // "if (Bluetooth.available() > 0) { if (bt.equalsIgnoreCase..." 
-                // It implies `bt` is already populated. 
-                // I will assume standard Serial reading. I'll send the string.
-                if (err) {
-                    return console.log('Error on write: ', err.message);
-                }
-            });
-        } else {
-            console.log('Port not open, cannot send:', cmd);
-            socket.emit('status', 'Error: Port not open');
-        }
-    });
-
-    socket.on('disconnect', () => {
-        console.log('User disconnected');
-    });
+    socket.on('batch', async (cmds, cb) => reply(cb, await arm.batch(cmds)));
 });
 
-const PORT = 3000;
+/* ---------- start / stop ---------- */
 server.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Robotic Arm server: http://localhost:${PORT}`);
 });
+
+function shutdown() {
+    console.log('Closing serial port...');
+    arm.close().finally(() => process.exit(0));
+    setTimeout(() => process.exit(0), 1000).unref();
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

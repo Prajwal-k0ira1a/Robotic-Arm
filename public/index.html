@@ -5,202 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Robotic Arm Controller</title>
     <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="container">
-      <img src="armImage.png" draggable="false" class="image left" alt="Arm Image"/>
-
-      <img src="armImage.png" draggable="false" class="image right" alt="Arm Image 2"/>
+      <img src="armImage.png" draggable="false" class="image left" alt="" />
+      <img src="armImage.png" draggable="false" class="image right" alt="" />
 
       <header>
         <h1>Robotic Arm <span class="accent">Control</span></h1>
         <div class="connection-panel">
-          <select id="port-select">
+          <select id="port-select" aria-label="Serial port">
             <option value="" disabled selected>Select COM Port</option>
           </select>
-          <button id="connect-btn">Connect</button>
-          <span id="status" class="status disconnected">Disconnected</span>
+          <button type="button" id="refresh-btn" class="small-btn" title="Refresh port list" aria-label="Refresh port list">&#x21bb;</button>
+          <button type="button" id="connect-btn">Connect</button>
+          <span id="status" class="status off">Disconnected</span>
         </div>
       </header>
 
+      <div class="action-bar">
+        <button type="button" id="btn-all-on" class="seq-btn needs-idle">All motors on</button>
+        <button type="button" id="btn-all-off" class="seq-btn needs-idle">All motors off</button>
+        <button type="button" id="btn-home" class="seq-btn needs-idle">Home</button>
+        <div class="speed-box">
+          <span>Speed</span>
+          <input type="range" min="1" max="10" value="1" class="slider small" id="speed-slider" aria-label="Speed" />
+          <span id="speed-val">1</span>
+        </div>
+        <span id="mode-badge" class="mode-badge" hidden></span>
+        <button type="button" id="btn-stop" class="stop-btn" title="Stop (Esc)">STOP</button>
+      </div>
+
       <main class="controls-grid">
-        <!-- Base Control -->
-        <div class="control-card">
+        <!-- Joint cards are built by client.js from the JOINTS list -->
+        <div id="joint-cards" class="joint-cards"></div>
+
+        <!-- Sequence -->
+        <section class="control-card wide">
           <div class="card-header">
-            <h2>Base</h2>
-            <div class="toggle-switch">
-              <input
-                type="checkbox"
-                id="toggle-base"
-                data-cmd-on="STB"
-                data-cmd-off="SPB"
-              />
-              <label for="toggle-base"></label>
+            <h2>Sequence (repeat actions)</h2>
+            <span id="seq-count" class="muted">0 / 30 steps</span>
+          </div>
+
+          <div class="row">
+            <label class="field">Wait after step
+              <input type="number" id="step-wait" min="0" max="60000" step="100" value="500" /> ms
+            </label>
+            <button type="button" class="seq-btn needs-idle" id="btn-save-pos">+ Save position</button>
+          </div>
+
+          <div id="sequence-list" class="sequence-list"></div>
+
+          <div class="row">
+            <label class="field">Repeat
+              <input type="number" id="repeat-count" min="0" max="60000" value="1" />
+              times <span class="muted">(0 = forever)</span>
+            </label>
+            <button type="button" class="seq-btn needs-idle" id="btn-play-seq">&#9654; Play</button>
+            <button type="button" class="seq-btn" id="btn-clear-seq">Clear list</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <label class="field">At power-up
+              <select id="auto-mode">
+                <option value="0">Do nothing</option>
+                <option value="1">Play once</option>
+                <option value="2">Loop forever</option>
+              </select>
+            </label>
+            <button type="button" class="seq-btn needs-idle" id="btn-save-arduino">Save to Arduino</button>
+            <button type="button" class="seq-btn needs-idle" id="btn-load-arduino">Load from Arduino</button>
+          </div>
+          <p class="hint" id="arduino-memory">Arduino memory: -</p>
+          <p class="hint">"Save to Arduino" keeps the sequence in the Arduino memory (EEPROM). It stays after power off, and the arm can play it without the PC.</p>
+        </section>
+
+        <!-- Motor test -->
+        <section class="control-card">
+          <div class="card-header">
+            <h2>Motor test</h2>
+            <button type="button" class="seq-btn compact needs-idle" id="btn-test-all">Test all</button>
+          </div>
+          <div id="test-list" class="test-list"></div>
+          <p class="hint">Each motor moves 30° left and right, then back. Servos do not send feedback, so look at the arm and mark each motor.</p>
+        </section>
+
+        <!-- Arduino log -->
+        <section class="control-card wide">
+          <div class="card-header">
+            <h2>Arduino messages</h2>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="log-all" /> Show slider traffic</label>
+              <button type="button" class="seq-btn compact" id="btn-clear-log">Clear</button>
             </div>
           </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="90"
-              class="slider"
-              id="slider-base"
-              data-cmd-prefix="B"
-              disabled
-            />
-            <div class="value-display"><span id="val-base">90</span>°</div>
-          </div>
-        </div>
-
-        <!-- Shoulder Control -->
-        <div class="control-card">
-          <div class="card-header">
-            <h2>Shoulder</h2>
-            <div class="toggle-switch">
-              <input
-                type="checkbox"
-                id="toggle-shoulder"
-                data-cmd-on="STS"
-                data-cmd-off="SPS"
-              />
-              <label for="toggle-shoulder"></label>
-            </div>
-          </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="90"
-              class="slider"
-              id="slider-shoulder"
-              data-cmd-prefix="S"
-              disabled
-            />
-            <div class="value-display"><span id="val-shoulder">90</span>°</div>
-          </div>
-        </div>
-
-        <!-- Elbow Control -->
-        <div class="control-card">
-          <div class="card-header">
-            <h2>Elbow</h2>
-            <div class="toggle-switch">
-              <input
-                type="checkbox"
-                id="toggle-elbow"
-                data-cmd-on="STE"
-                data-cmd-off="SPE"
-              />
-              <label for="toggle-elbow"></label>
-            </div>
-          </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="90"
-              class="slider"
-              id="slider-elbow"
-              data-cmd-prefix="E"
-              disabled
-            />
-            <div class="value-display"><span id="val-elbow">90</span>°</div>
-          </div>
-        </div>
-
-        <!-- Wrist Pitch Control -->
-        <div class="control-card">
-          <div class="card-header">
-            <h2>Wrist Pitch</h2>
-            <div class="toggle-switch">
-              <input
-                type="checkbox"
-                id="toggle-pitch"
-                data-cmd-on="STP"
-                data-cmd-off="SPP"
-              />
-              <label for="toggle-pitch"></label>
-            </div>
-          </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="90"
-              class="slider"
-              id="slider-pitch"
-              data-cmd-prefix="WP"
-              disabled
-            />
-            <div class="value-display"><span id="val-pitch">90</span>°</div>
-          </div>
-        </div>
-
-        <!-- Wrist Roll Control -->
-        <div class="control-card">
-          <div class="card-header">
-            <h2>Wrist Roll</h2>
-            <div class="toggle-switch">
-              <input
-                type="checkbox"
-                id="toggle-roll"
-                data-cmd-on="STR"
-                data-cmd-off="SPR"
-              />
-              <label for="toggle-roll"></label>
-            </div>
-          </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="40"
-              class="slider"
-              id="slider-roll"
-              data-cmd-prefix="WR"
-              disabled
-            />
-            <div class="value-display"><span id="val-roll">40</span>°</div>
-          </div>
-        </div>
-
-        <!-- Gripper Control -->
-        <div class="control-card">
-          <div class="card-header">
-            <h2>Gripper</h2>
-          </div>
-          <div class="slider-container">
-            <input
-              type="range"
-              min="0"
-              max="180"
-              value="90"
-              class="slider"
-              id="slider-gripper"
-              data-cmd-prefix="G"
-            />
-            <div class="value-display"><span id="val-gripper">90</span>°</div>
-          </div>
-          <div class="btn-group" style="margin-top: 1rem">
-            <button class="control-btn" data-cmd="M1">Open</button>
-            <button class="control-btn" data-cmd="M2">Close</button>
-          </div>
-        </div>
-
-        <!-- Sequence Control -->
-        
-        </div>
+          <div id="log" class="log" aria-live="polite"></div>
+          <form id="cmd-form" class="row">
+            <input type="text" id="cmd-input" placeholder="Type a command, e.g. HELP" autocomplete="off" maxlength="60" />
+            <button class="seq-btn compact" type="submit">Send</button>
+          </form>
+        </section>
       </main>
     </div>
+
+    <div id="toasts" class="toasts" aria-live="assertive"></div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="client.js"></script>

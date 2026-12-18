@@ -19,7 +19,7 @@ const int JOINT_STEP = 1;
 
 /* ---------- Gripper ---------- */
 const int GRIP_OPEN = 150;
-const int GRIP_CLOSE = 50;
+const int GRIP_CLOSE = 40;
 const int GRIP_CENTER = 90;
 
 /* ---------- Wrist Pitch ---------- */
@@ -28,7 +28,7 @@ const int PITCH_CENTER = 90;
 
 /* ---------- Wrist Roll ---------- */
 bool rollEnabled = false;
-int rollPos = 40;
+int rollPos = 90;
 const int ROLL_MIN = 0;
 const int ROLL_MAX = 180;
 const int ROLL_STEP = 20;
@@ -77,7 +77,7 @@ void loop() {
 
   if (!BT.available()) return;
 
-  String cmd = BT.readStringUntil(\n);
+  String cmd = BT.readStringUntil('\n');
   cmd.trim();
 
   if (cmd.length() == 0) {
@@ -85,8 +85,27 @@ void loop() {
     return;
   }
 
+  /* ---------- ANGLE COMMANDS FROM WEB PAGE (G90, B90, S90, E90, WP90, WR90) ---------- */
+  if (cmd.startsWith("WP") && cmd.length() > 2) {
+    if (!pitchEnabled) errorMsg("Wrist Pitch not enabled (send STP first)");
+    else wristPitch.write(constrain(cmd.substring(2).toInt(), 5, 175));
+  }
+  else if (cmd.startsWith("WR") && cmd.length() > 2) {
+    if (!rollEnabled) errorMsg("Wrist Roll not enabled (send STR first)");
+    else { rollPos = constrain(cmd.substring(2).toInt(), ROLL_MIN, ROLL_MAX); wristRoll.write(rollPos); }
+  }
+  else if (cmd.length() > 1 && isDigit(cmd.charAt(1)) &&
+           (cmd.charAt(0) == 'G' || cmd.charAt(0) == 'B' || cmd.charAt(0) == 'S' || cmd.charAt(0) == 'E')) {
+    int angle = constrain(cmd.substring(1).toInt(), JOINT_MIN, JOINT_MAX);
+    char j = cmd.charAt(0);
+    if (j == 'G') gripperServo.write(angle);
+    else if (j == 'B') { if (!baseEnabled) errorMsg("Base not enabled (send STB first)"); else { basePos = angle; baseServo.write(basePos); } }
+    else if (j == 'S') { if (!shoulderEnabled) errorMsg("Shoulder not enabled (send STS first)"); else { shoulderPos = angle; shoulderServo.write(shoulderPos); } }
+    else if (j == 'E') { if (!elbowEnabled) errorMsg("Elbow not enabled (send STE first)"); else { elbowPos = angle; elbowServo.write(elbowPos); } }
+  }
+
   /* ---------- GRIPPER ---------- */
-  if (cmd == "M1") {
+  else if (cmd == "M1") {
     gripperServo.write(GRIP_OPEN);
   }
   else if (cmd == "M2") {
@@ -167,7 +186,7 @@ void loop() {
     shoulderServo.attach(7, 500, 2500);
     shoulderServo.write(shoulderPos);
     shoulderEnabled = true;
-    infoMsg("Shoulder Enabled 180°)");
+    infoMsg("Shoulder Enabled (180°)");
   }
   else if (cmd == "SPS") {
     shoulderServo.detach();
