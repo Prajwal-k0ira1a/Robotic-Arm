@@ -1,0 +1,66 @@
+{
+  "base": {
+    "min": 0,
+    "home": 102,
+    "max": 180,
+    "plusMs": 750,
+    "minusMs": 750,
+    "points": {
+      "max": 180,
+      "min": 0,
+      "home": 102
+    }
+  },
+  "shoulder": {
+    "min": 4,
+    "home": 88,
+    "max": 148,
+    "points": {
+      "home": 88,
+      "min": 4,
+      "max": 148
+    }
+  },
+  "elbow": {
+    "min": 0,
+    "home": 158,
+    "max": 180,
+    "points": {
+      "home": 158,
+      "max": 0,
+      "min": 180
+    }
+  },
+  "pitch": {
+    "min": 5,
+    "home": 35,
+    "max": 175,
+    "points": {
+      "home": 35,
+      "max": 175,
+      "min": 5
+    }
+  },
+  "roll": {
+    "min": 0,
+    "home": 31,
+    "max": 180,
+    "points": {
+      "home": 31,
+      "max": 180,
+      "min": 0
+    }
+  },
+  "gripper": {
+    "min": 13,
+    "home": 150,
+    "open": 180,
+    "close": 13,
+    "max": 180,
+    "points": {
+      "home": 150,
+      "open": 180,
+      "close": 13
+    }
+  }
+}
