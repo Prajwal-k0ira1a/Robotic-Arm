@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servo Testing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#17212b;font:17px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px}
+h1{margin:0;font-size:28px}
+h2{margin:0 0 4px;font-size:22px}
+p{margin:6px 0}
+.muted{color:#566473}
+#status{margin:14px 0;padding:10px 14px;border-radius:8px;background:#fde8e6;color:#8f1d14;font-weight:600}
+#status.ok{background:#dff3e6;color:#12572f}
+.card{background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:20px;margin-top:16px}
+#servos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+button{font:inherit;font-weight:600;padding:11px 16px;border-radius:8px;border:1px solid #aab6c2;background:#fff;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid #7db4ff;outline-offset:2px}
+#servos button{text-align:left}
+#servos button[aria-pressed=true]{border-color:#1259b8;background:#e6f0fd}
+.result{display:block;font-size:14px;font-weight:400;color:#566473}
+.result.good{color:#12572f}.result.bad{color:#a3241a}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.main{background:#1259b8;border-color:#1259b8;color:#fff}
+.stop{background:#b3261e;border-color:#b3261e;color:#fff}
+input[type=range]{width:100%;height:32px;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Servo Testing</h1>
+  <p class="muted">One servo at a time. The signal wire always goes to Arduino pin <b>D9</b>.</p>
+  <div id="status" role="status">Connecting to the server...</div>
+
+  <div class="card">
+    <h2>1. Which servo is plugged in?</h2>
+    <p class="muted">Before you change servos, click "Servo off" and disconnect the servo power.</p>
+    <div id="servos"></div>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <h2>2. Move the <span id="name"></span> servo</h2>
+    <p class="muted" id="hint"></p>
+    <div id="angleBox">
+      <input type="range" id="slider" aria-label="Angle">
+      <p>Target: <b id="goal"></b>° &nbsp; Sent by Arduino: <b id="now">-</b></p>
+    </div>
+    <div class="row">
+      <button class="main" id="auto">Auto test</button>
+      <button id="left">◀ Turn</button>
+      <button id="right">Turn ▶</button>
+      <button class="stop" id="off">Servo off</button>
+    </div>
+    <h2 style="margin-top:24px">3. Did the servo move?</h2>
+    <div class="row">
+      <button id="good">✓ Works</button>
+      <button id="bad">✗ Not working</button>
+    </div>
+  </div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const NAMES = { base: 'Base (360°)', shoulder: 'Shoulder', elbow: 'Elbow', roll: 'Wrist roll', pitch: 'Wrist pitch', gripper: 'Gripper' };
+const socket = io();
+let cal, joint = null, state = { ready: false }, testRun = 0;
+let results = {};
+try { results = JSON.parse(localStorage.getItem('servoResults')) || {}; } catch {}
+
+function drawServos() {
+  $('servos').replaceChildren(...Object.keys(NAMES).map((key) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-pressed', key === joint);
+    b.textContent = NAMES[key];
+    const r = document.createElement('span');
+    r.className = 'result ' + (results[key] || '');
+    r.textContent = { good: '✓ Works', bad: '✗ Not working' }[results[key]] || 'Not tested';
+    b.append(r);
+    b.onclick = () => choose(key);
+    return b;
+  }));
+}
+
+function choose(key) {
+  stop();               // never keep driving with the previous servo's angle
+  joint = key;
+  const base = key === 'base', c = cal[key];
+  $('panel').hidden = false;
+  $('name').textContent = NAMES[key];
+  $('angleBox').hidden = base;
+  $('left').hidden = $('right').hidden = !base;
+  $('hint').textContent = base
+    ? 'This is a 360° servo: each click turns it for half a second, then it stops.'
+    : `The first move can jump to ${c.home}° (home). Keep your hands away. Limits: ${c.min}°-${c.max}°`;
+  if (!base) {
+    $('slider').min = c.min; $('slider').max = c.max; $('slider').value = c.home;
+    $('goal').textContent = c.home;
+  }
+  drawServos(); drawState();
+}
+
+function drawState() {
+  $('status').className = state.ready ? 'ok' : '';
+  $('status').textContent = state.message || '';
+  $('now').textContent = state.on ? state.angle + '°' : 'off';
+  for (const id of ['auto', 'left', 'right', 'slider']) $(id).disabled = !state.ready;
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function stop() { testRun++; socket.emit('off'); }
+function move(angle) {
+  $('slider').value = angle; $('goal').textContent = angle;
+  socket.emit('move', joint, angle);
+}
+
+async function autoTest() {
+  const run = ++testRun;
+  if (joint === 'base') {
+    socket.emit('turn', 1); await wait(1200);
+    if (run === testRun) socket.emit('turn', -1);
+    return;
+  }
+  const c = cal[joint], clamp = (a) => Math.min(c.max, Math.max(c.min, a));
+  for (const a of [c.home, clamp(c.home - 20), clamp(c.home + 20), c.home]) {
+    if (run !== testRun || !state.ready) return;
+    move(a); await wait(1300);
+  }
+}
+
+$('auto').onclick = autoTest;
+$('left').onclick = () => { testRun++; socket.emit('turn', -1); };
+$('right').onclick = () => { testRun++; socket.emit('turn', 1); };
+$('off').onclick = stop;
+$('slider').oninput = (e) => { testRun++; move(Number(e.target.value)); };
+function mark(value) {
+  stop(); results[joint] = value;
+  try { localStorage.setItem('servoResults', JSON.stringify(results)); } catch {}
+  drawServos();
+}
+$('good').onclick = () => mark('good');
+$('bad').onclick = () => mark('bad');
+
+socket.on('setup', (c) => { cal = c; drawServos(); });
+socket.on('state', (s) => { state = s; if (!s.ready) testRun++; drawState(); });
+socket.on('disconnect', () => { testRun++; state = { ready: false, message: 'The test server is not running' }; drawState(); });
+</script>
+</body>
+</html>
