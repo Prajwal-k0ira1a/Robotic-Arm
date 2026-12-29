@@ -10,7 +10,22 @@ Web control panel and Arduino firmware for a 6-servo robotic arm.
 | `server.js` | Node.js web server (Express + Socket.io) |
 | `arm-link.js` | Reliable serial link to the Arduino (ids, one command at a time, STOP first) |
 | `public/` | Web page (`index.html`, `client.js`, `style.css`) |
-| `old/` | Old sketches (`ArduinoCode_USB.ino`, `BtCode.ino`), for reference only |
+| `firmware/ArmHotspot/` | ESP32 on the arm: Wi-Fi hotspot, control page, MQTT broker |
+| `firmware/GloveHotspot/` | ESP32 on the glove: MPU6050, flex sensor, mode switch |
+| `firmware/ArmArduino/` | Arduino firmware for the glove and for `usb-panel/` |
+| `firmware/ArmController_ESP32/` | Arm driven directly by one ESP32, no Arduino (USB) |
+| `firmware/ServoTest/`, `tools/servo-test/` | Test of one servo |
+| `usb-panel/` | USB web page with calibration of each joint |
+| `tools/make_calibration.js` | Copies the calibration into `ArmHotspot` |
+| `docs/` | Wiring diagrams and the glove guide |
+| `old/` | Old sketches, for reference only |
+
+There are two control systems. They use **different Arduino firmware**:
+
+| System | Arduino firmware | Start |
+|---|---|---|
+| USB control panel (v3) | `RoboticArm.ino` | sections 1 to 3 below |
+| Wireless glove and phone page | `ArmArduino.ino` | [docs/glove.md](docs/glove.md) |
 
 ## 1. Flash the Arduino
 

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1230" viewBox="0 0 1600 1230" font-family="Helvetica Neue,Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="70" font-size="34" text-anchor="start" fill="#1a1a1a" font-weight="700">Glove wiring: ESP32, MPU6050, flex sensor, ON/OFF switch</text>
+<path d="M960 258 H1040 V390 H1230" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M960 258 H1040 V390 H1230" fill="none" stroke="#0f9152" stroke-width="5" stroke-linejoin="round"/>
+<path d="M960 372 H1000 V435 H1230" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M960 372 H1000 V435 H1230" fill="none" stroke="#1763d6" stroke-width="5" stroke-linejoin="round"/>
+<path d="M960 714 H1100 V345 H1230" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M960 714 H1100 V345 H1230" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<path d="M1230 570 H1100" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M1230 570 H1100" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<path d="M960 752 H1160 V300 H1230" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M960 752 H1160 V300 H1230" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1100" cy="570" r="9" fill="#222"/>
+<rect x="640" y="170" width="320" height="640" rx="14" fill="#17324d"/><rect x="725" y="185" width="150" height="120" rx="6" fill="#c9d1d9"/><rect x="760" y="785" width="80" height="42" rx="5" fill="#aeb6bf"/>
+<text x="800" y="252" font-size="24" text-anchor="middle" fill="#17324d" font-weight="700">ESP32</text>
+<text x="800" y="440" font-size="26" text-anchor="middle" fill="#fff" font-weight="700">GLOVE</text>
+<text x="800" y="470" font-size="18" text-anchor="middle" fill="#c9d6e3" font-weight="400">DevKit</text>
+<text x="800" y="855" font-size="19" text-anchor="middle" fill="#1a1a1a" font-weight="400">USB: power bank or laptop</text>
+<circle cx="640" cy="220" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="226" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">EN</text>
+<circle cx="960" cy="220" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="226" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">23</text>
+<circle cx="640" cy="258" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="264" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">VP</text>
+<circle cx="960" cy="258" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="944" y="264" font-size="19" text-anchor="end" fill="#ffd166" font-weight="700">22</text>
+<circle cx="640" cy="296" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="302" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">VN</text>
+<circle cx="960" cy="296" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="302" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">TX0</text>
+<circle cx="640" cy="334" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="656" y="340" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">34</text>
+<circle cx="960" cy="334" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="340" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">RX0</text>
+<circle cx="640" cy="372" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="378" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">35</text>
+<circle cx="960" cy="372" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="944" y="378" font-size="19" text-anchor="end" fill="#ffd166" font-weight="700">21</text>
+<circle cx="640" cy="410" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="416" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">32</text>
+<circle cx="960" cy="410" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="416" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">19</text>
+<circle cx="640" cy="448" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="454" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">33</text>
+<circle cx="960" cy="448" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="454" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">18</text>
+<circle cx="640" cy="486" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="492" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">25</text>
+<circle cx="960" cy="486" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="492" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">5</text>
+<circle cx="640" cy="524" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="530" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">26</text>
+<circle cx="960" cy="524" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="530" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">17</text>
+<circle cx="640" cy="562" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="656" y="568" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">27</text>
+<circle cx="960" cy="562" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="568" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">16</text>
+<circle cx="640" cy="600" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="606" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">14</text>
+<circle cx="960" cy="600" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="606" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">4</text>
+<circle cx="640" cy="638" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="644" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">12</text>
+<circle cx="960" cy="638" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="644" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">2</text>
+<circle cx="640" cy="676" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="682" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">13</text>
+<circle cx="960" cy="676" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="944" y="682" font-size="16" text-anchor="end" fill="#9fb2c4" font-weight="400">15</text>
+<circle cx="640" cy="714" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="656" y="720" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">GND</text>
+<circle cx="960" cy="714" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="944" y="720" font-size="19" text-anchor="end" fill="#ffd166" font-weight="700">GND</text>
+<circle cx="640" cy="752" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="656" y="758" font-size="16" text-anchor="start" fill="#9fb2c4" font-weight="400">VIN</text>
+<circle cx="960" cy="752" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="944" y="758" font-size="19" text-anchor="end" fill="#ffd166" font-weight="700">3V3</text>
+<rect x="1230" y="255" width="270" height="400" rx="12" fill="#1f4e9c"/>
+<text x="1420" y="440" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">MPU6050</text>
+<text x="1420" y="470" font-size="18" text-anchor="middle" fill="#d5e1f5" font-weight="400">(gyro)</text>
+<circle cx="1230" cy="300" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="306" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">VCC</text>
+<circle cx="1230" cy="345" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="351" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">GND</text>
+<circle cx="1230" cy="390" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="396" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">SCL</text>
+<circle cx="1230" cy="435" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="441" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">SDA</text>
+<circle cx="1230" cy="480" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="486" font-size="16" text-anchor="start" fill="#9fb8e0" font-weight="400">XDA</text>
+<circle cx="1230" cy="525" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="531" font-size="16" text-anchor="start" fill="#9fb8e0" font-weight="400">XCL</text>
+<circle cx="1230" cy="570" r="8" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="576" font-size="19" text-anchor="start" fill="#ffd166" font-weight="700">AD0</text>
+<circle cx="1230" cy="615" r="8" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<text x="1248" y="621" font-size="16" text-anchor="start" fill="#9fb8e0" font-weight="400">INT</text>
+<path d="M345 180 H420 V140 H1160 V300" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M345 180 H420 V140 H1160 V300" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="1160" cy="300" r="9" fill="#d62828"/>
+<path d="M345 220 H610 V334 H640" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M345 220 H610 V334 H640" fill="none" stroke="#e07a00" stroke-width="5" stroke-linejoin="round"/>
+<path d="M380 590 H500 V562 H640" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M380 590 H500 V562 H640" fill="none" stroke="#8a3ffc" stroke-width="5" stroke-linejoin="round"/>
+<path d="M430 220 V310 H470 V635" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M430 220 V310 H470 V635" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<path d="M380 635 H540 V714 H640" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M380 635 H540 V714 H640" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="430" cy="220" r="9" fill="#e07a00"/>
+<circle cx="470" cy="635" r="9" fill="#222"/>
+<rect x="418" y="240" width="24" height="52" rx="4" fill="#e8d3a8" stroke="#7a5c1e" stroke-width="2"/>
+<text x="408" y="273" font-size="18" text-anchor="end" fill="#1a1a1a" font-weight="700">47 kΩ resistor</text>
+<text x="60" y="130" font-size="22" text-anchor="start" fill="#1a1a1a" font-weight="700">Flex sensor (on the finger, moves the gripper)</text>
+<rect x="60" y="168" width="285" height="64" rx="8" fill="#f3e2c0" stroke="#b08a3c" stroke-width="2"/>
+<rect x="78" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="104" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="130" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="156" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="182" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="208" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="234" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="260" y="180" width="16" height="40" fill="#4a4a4a"/>
+<rect x="286" y="180" width="16" height="40" fill="#4a4a4a"/>
+<circle cx="345" cy="180" r="9" fill="#d62828" stroke="#fff" stroke-width="2"/>
+<circle cx="345" cy="220" r="9" fill="#e07a00" stroke="#fff" stroke-width="2"/>
+<text x="200" y="480" font-size="22" text-anchor="start" fill="#1a1a1a" font-weight="700">ON / OFF switch</text>
+<rect x="200" y="500" width="200" height="165" rx="10" fill="#3a3f45"/><rect x="225" y="534" width="44" height="96" rx="8" fill="#15181b"/><rect x="230" y="539" width="34" height="42" rx="6" fill="#c9d1d9"/>
+<circle cx="380" cy="545" r="9" fill="#7f93a6" stroke="#fff" stroke-width="2"/>
+<circle cx="380" cy="590" r="9" fill="#8a3ffc" stroke="#fff" stroke-width="2"/>
+<circle cx="380" cy="635" r="9" fill="#111" stroke="#fff" stroke-width="2"/>
+<text x="362" y="596" font-size="17" text-anchor="end" fill="#ffd166" font-weight="700">middle</text>
+<text x="362" y="641" font-size="17" text-anchor="end" fill="#ffd166" font-weight="700">end</text>
+<text x="300" y="694" font-size="17" text-anchor="middle" fill="#444" font-weight="400">3 pins: use the middle and one end. 2 pins: use both.</text>
+<text x="60" y="752" font-size="18" text-anchor="start" fill="#1a1a1a" font-weight="700">Switch open:</text>
+<text x="200" y="752" font-size="18" text-anchor="start" fill="#1a1a1a" font-weight="400">hand moves shoulder + elbow</text>
+<text x="60" y="780" font-size="18" text-anchor="start" fill="#1a1a1a" font-weight="700">Switch closed:</text>
+<text x="200" y="780" font-size="18" text-anchor="start" fill="#1a1a1a" font-weight="400">hand moves wrist pitch + base</text>
+<text x="60" y="910" font-size="22" text-anchor="start" fill="#1a1a1a" font-weight="700">Connections</text>
+<path d="M60 944 H100" stroke="#d62828" stroke-width="6"/>
+<text x="116" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">MPU VCC</text>
+<text x="270" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 3V3</text>
+<path d="M60 978 H100" stroke="#222" stroke-width="6"/>
+<text x="116" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">MPU GND</text>
+<text x="270" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GND</text>
+<path d="M60 1012 H100" stroke="#0f9152" stroke-width="6"/>
+<text x="116" y="1018" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">MPU SCL</text>
+<text x="270" y="1018" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GPIO22</text>
+<path d="M60 1046 H100" stroke="#1763d6" stroke-width="6"/>
+<text x="116" y="1052" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">MPU SDA</text>
+<text x="270" y="1052" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GPIO21</text>
+<path d="M60 1080 H100" stroke="#222" stroke-width="6"/>
+<text x="116" y="1086" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">MPU AD0</text>
+<text x="270" y="1086" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GND</text>
+<path d="M560 944 H600" stroke="#e07a00" stroke-width="6"/>
+<text x="616" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">Flex pin 2</text>
+<text x="770" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GPIO34</text>
+<path d="M560 978 H600" stroke="#d62828" stroke-width="6"/>
+<text x="616" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">Flex pin 1</text>
+<text x="770" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 3V3</text>
+<path d="M560 1012 H600" stroke="#222" stroke-width="6"/>
+<text x="616" y="1018" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">47 kΩ resistor</text>
+<text x="770" y="1018" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">between GPIO34 and GND</text>
+<path d="M1060 944 H1100" stroke="#8a3ffc" stroke-width="6"/>
+<text x="1116" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">Switch middle</text>
+<text x="1270" y="950" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GPIO27</text>
+<path d="M1060 978 H1100" stroke="#222" stroke-width="6"/>
+<text x="1116" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="400">Switch end</text>
+<text x="1270" y="984" font-size="19" text-anchor="start" fill="#1a1a1a" font-weight="700">to  ESP32 GND</text>
+<rect x="60" y="1122" width="1480" height="86" rx="10" fill="#fff6e0" stroke="#e0b84c"/>
+<text x="84" y="1157" font-size="20" text-anchor="start" fill="#1a1a1a" font-weight="400">Find each pin by the name printed on the board. Do not connect any part to VIN (5V). Disconnect the power first.</text>
+<text x="84" y="1189" font-size="20" text-anchor="start" fill="#1a1a1a" font-weight="400">Any resistor from 10 kΩ to 100 kΩ can replace the 47 kΩ resistor.</text>
+</svg>
