@@ -18,3 +18,12 @@ env/
 *.log
 *.tmp
 *.swp
+
+# Wi-Fi password of the arm (copy wifi_config.example.h)
+wifi_config.h
+
+# Arduino build output
+build/
+
+# Local backups
+*.backup.json
